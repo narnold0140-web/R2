@@ -32,8 +32,8 @@ func _ready() -> void:
 ## Telepítve (PWA, display: fullscreen) eleve teljes képernyő; a böngésző csak felhasználói
 ## műveletre engedi, ezért az első koppintásig várunk.
 func _input(event: InputEvent) -> void:
-	if not OS.has_feature("web"):
-		return
+	if not OS.has_feature("web") or not GameState.touch_enabled:
+		return  # asztali gépen nem váltunk magától teljes képernyőre (egérrel ez csak zavar)
 	if (event is InputEventScreenTouch or event is InputEventMouseButton) and event.pressed:
 		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
